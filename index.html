@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Awesome Free &amp; Open-Source AI Tools</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-soft: rgba(88, 166, 255, 0.14);
+      --badge: #21262d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1rem 4rem;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 2rem; }
+    header h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: 0.5rem; }
+    header p { color: var(--muted); max-width: 660px; margin: 0 auto; }
+    .controls { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.75rem; }
+    #search {
+      width: 100%; padding: 0.85rem 1rem; font-size: 1rem;
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; outline: none;
+    }
+    #search:focus { border-color: var(--accent); }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-btn {
+      background: var(--surface); color: var(--muted);
+      border: 1px solid var(--border); padding: 0.45rem 0.9rem;
+      border-radius: 999px; font-size: 0.86rem; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+    .filter-btn.active {
+      background: var(--accent-soft); color: var(--accent);
+      border-color: var(--accent); font-weight: 600;
+    }
+    .meta-bar { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.2rem;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .card h2 { font-size: 1.08rem; }
+    .card h2 a { color: var(--text); text-decoration: none; }
+    .card h2 a:hover { color: var(--accent); }
+    .badge {
+      font-size: 0.74rem; background: var(--badge); color: var(--muted);
+      border: 1px solid var(--border); padding: 0.18rem 0.55rem;
+      border-radius: 999px; white-space: nowrap;
+    }
+    .card p { color: var(--muted); font-size: 0.91rem; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.8rem; color: var(--muted);
+      padding-top: 0.65rem; border-top: 1px solid var(--border);
+    }
+    .visit-link { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .empty { text-align: center; color: var(--muted); padding: 3rem 1rem; grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Awesome Free &amp; Open-Source AI Tools</h1>
+      <p>100% open-source and open-weight AI tools for unlimited local use—image, video, 3D, upscaling, lip-sync, audio, LLMs &amp; automation.</p>
+    </header>
+    <section class="controls">
+      <input id="search" type="search" placeholder="Search 40+ tools by name, task, or license (e.g., 3D, upscaler, lip-sync, Wan, MIT)..." />
+      <div class="filters" id="filters"></div>
+    </section>
+    <div class="meta-bar" id="count"></div>
+    <main class="grid" id="grid"></main>
+  </div>
+  <script>
+    const tools = [
+      // Image
+      { name: "ComfyUI", category: "Image", license: "GPL-3.0", desc: "Node-based visual workflow editor for image and video diffusion models.", url: "https://github.com/Comfy-Org/ComfyUI" },
+      { name: "AUTOMATIC1111", category: "Image", license: "AGPL-3.0", desc: "Classic browser UI for Stable Diffusion with massive extension support.", url: "https://github.com/AUTOMATIC1111/stable-diffusion-webui" },
+      { name: "InvokeAI", category: "Image", license: "Apache-2.0", desc: "Creative canvas with unified layer editing, inpainting, and outpainting.", url: "https://github.com/invoke-ai/InvokeAI" },
+      { name: "Hugging Face Diffusers", category: "Image", license: "Apache-2.0", desc: "Python library to run almost any open image or video diffusion model.", url: "https://github.com/huggingface/diffusers" },
+      { name: "FLUX.1 Schnell", category: "Image", license: "Apache-2.0", desc: "Fast, photorealistic text-to-image model with strong text rendering.", url: "https://huggingface.co/black-forest-labs/FLUX.1-schnell" },
+
+      // Video
+      { name: "Wan 2.2 (Alibaba)", category: "Video", license: "Apache-2.0", desc: "Top-tier open text-to-video and image-to-video model with ComfyUI support.", url: "https://github.com/Wan-Video" },
+      { name: "LTX-Video / LTX-2.3", category: "Video", license: "Apache-2.0", desc: "Fast text-to-video, image-to-video, and video extension on consumer GPUs.", url: "https://github.com/Lightricks/LTX-Video" },
+      { name: "HunyuanVideo", category: "Video", license: "Community", desc: "High-detail cinematic text-to-video and image-to-video model by Tencent.", url: "https://github.com/Tencent/HunyuanVideo" },
+      { name: "SkyReels V2", category: "Video", license: "Community", desc: "Long, consistent multi-second video generation via Diffusion Forcing.", url: "https://github.com/SkyworkAI/SkyReels-V2" },
+      { name: "Mochi 1", category: "Video", license: "Apache-2.0", desc: "Open text-to-video model known for fluid, realistic motion.", url: "https://github.com/genmoai/mochi" },
+      { name: "MAGI-1", category: "Video", license: "Apache-2.0", desc: "Chunk-based autoregressive model for longer consistent videos.", url: "https://github.com/SandAI-org/MAGI-1" },
+      { name: "CogVideoX-5B", category: "Video", license: "Open Weights", desc: "Text-to-video and image-to-video family tuned for consumer GPUs.", url: "https://github.com/THUDM/CogVideo" },
+      { name: "Open-Sora", category: "Video", license: "Apache-2.0", desc: "Fully open training and inference pipeline for video generation.", url: "https://github.com/hpcaitech/Open-Sora" },
+
+      // 3D
+      { name: "TRELLIS 2", category: "3D", license: "MIT", desc: "Microsoft Research model for high-fidelity 3D assets with PBR materials.", url: "https://github.com/microsoft/TRELLIS" },
+      { name: "Hunyuan3D 2.1", category: "3D", license: "Open Weights", desc: "Production-ready 3D mesh and PBR texture synthesis by Tencent.", url: "https://github.com/Tencent/Hunyuan3D-2" },
+      { name: "Pixal3D", category: "3D", license: "Open Source", desc: "Pixel-aligned 3D generation from single or multi-view images with low-VRAM mode.", url: "https://github.com/TencentARC/Pixal3D" },
+      { name: "TripoSR", category: "3D", license: "MIT", desc: "Sub-second single-image-to-3D reconstruction needing only ~6 GB VRAM.", url: "https://github.com/VAST-AI-Research/TripoSR" },
+      { name: "InstantMesh", category: "3D", license: "Apache-2.0", desc: "Fast ~10-second image-to-3D mesh generator with strong geometry.", url: "https://github.com/TencentARC/InstantMesh" },
+      { name: "Hi3DGen", category: "3D", license: "MIT", desc: "High-detail 3D surface geometry via normal bridging.", url: "https://github.com/Stable-X/Hi3DGen" },
+
+      // Upscaling & Restoration
+      { name: "NextGenUp", category: "Upscaling", license: "MIT", desc: "Offline 8K image & 4K video upscaler, BG remover, magic eraser, face restore & vocal splitter.", url: "https://github.com/riponcm/nextgenUp" },
+      { name: "Real-ESRGAN", category: "Upscaling", license: "BSD-3-Clause", desc: "General and anime AI super-resolution for real-world photos and videos.", url: "https://github.com/xinntao/Real-ESRGAN" },
+      { name: "Video2X", category: "Upscaling", license: "GPL-3.0", desc: "Automated multi-engine video upscaling and frame interpolation pipeline.", url: "https://github.com/k4yt3x/video2x" },
+      { name: "chaiNNer", category: "Upscaling", license: "GPL-3.0", desc: "Node-based GUI for custom AI upscaling and image enhancement chains.", url: "https://github.com/chaiNNer-org/chaiNNer" },
+      { name: "Upscayl", category: "Upscaling", license: "AGPL-3.0", desc: "Simple cross-platform desktop AI image upscaler.", url: "https://github.com/upscayl/upscayl" },
+      { name: "Anime4K", category: "Upscaling", license: "MIT", desc: "Real-time GLSL shader upscaler for MPV and VLC media players.", url: "https://github.com/bloc97/Anime4K" },
+
+      // Lip-Sync & Avatars
+      { name: "MuseTalk", category: "Lip-Sync", license: "MIT", desc: "Real-time high-quality lip synchronization with latent space inpainting.", url: "https://github.com/TMElyralab/MuseTalk" },
+      { name: "FaceFusion", category: "Lip-Sync", license: "MIT", desc: "Modular face enhancement, expression, and lip-sync platform.", url: "https://github.com/facefusion/facefusion" },
+      { name: "FLOAT", category: "Lip-Sync", license: "Open Source", desc: "Audio-driven talking portrait animation using latent flow matching.", url: "https://github.com/deepbrainai-research/float" },
+      { name: "Rhubarb Lip Sync", category: "Lip-Sync", license: "MIT", desc: "CLI tool generating 2D mouth shapes from voice audio for animations.", url: "https://github.com/DanielSWolf/rhubarb-lip-sync" },
+
+      // Audio & Music
+      { name: "Kokoro 82M", category: "Audio", license: "Apache-2.0", desc: "Ultra-lightweight 82M text-to-speech model that runs fast even on CPU.", url: "https://huggingface.co/hexgrad/Kokoro-82M" },
+      { name: "Fish Audio", category: "Audio", license: "Community", desc: "Expressive text-to-speech and voice cloning with emotion support.", url: "https://github.com/fishaudio/fish-speech" },
+      { name: "ACE-Step 1.5", category: "Audio", license: "MIT", desc: "Full song generation with vocals, lyrics, and editing on <4 GB VRAM.", url: "https://github.com/ACE-Step/ACE-Step-1.5" },
+      { name: "Meta MusicGen", category: "Audio", license: "CC BY-NC 4.0", desc: "Text-to-music generation for instrumental tracks from short prompts.", url: "https://github.com/facebookresearch/audiocraft" },
+      { name: "Qwen3-ASR", category: "Audio", license: "Apache-2.0", desc: "Multilingual speech-to-text transcription across 30+ languages.", url: "https://github.com/QwenLM/Qwen3-ASR" },
+      { name: "OpenAI Whisper", category: "Audio", license: "MIT", desc: "Accurate local speech-to-text transcription and subtitle generation.", url: "https://github.com/openai/whisper" },
+
+      // LLM
+      { name: "Ollama", category: "LLM", license: "MIT", desc: "One-command CLI to download and run local LLMs on Windows, macOS, and Linux.", url: "https://github.com/ollama/ollama" },
+      { name: "Open WebUI", category: "LLM", license: "Open Source", desc: "ChatGPT-style self-hosted web interface for Ollama with RAG support.", url: "https://github.com/open-webui/open-webui" },
+      { name: "DeepSeek-R1 / V3", category: "LLM", license: "MIT", desc: "Frontier open-weight reasoning and general-purpose language models.", url: "https://github.com/deepseek-ai/DeepSeek-R1" },
+
+      // Coding
+      { name: "Continue", category: "Coding", license: "Apache-2.0", desc: "Open-source AI autocomplete and chat inside VS Code and JetBrains.", url: "https://github.com/continuedev/continue" },
+      { name: "Aider", category: "Coding", license: "Apache-2.0", desc: "Terminal-based AI pair programmer that edits Git repositories directly.", url: "https://github.com/Aider-AI/aider" },
+
+      // Automation & Cloud
+      { name: "LocalAI", category: "Automation", license: "MIT", desc: "Drop-in OpenAI-compatible local engine for LLMs, images, TTS, and audio.", url: "https://github.com/mudler/LocalAI" },
+      { name: "Open Generative AI", category: "Automation", license: "MIT", desc: "Self-hosted studio for image, video, and lip-sync workflows.", url: "https://github.com/anil-matcha/open-generative-ai" },
+      { name: "n8n", category: "Automation", license: "Fair-code", desc: "Visual workflow automation with built-in AI Agent nodes.", url: "https://github.com/n8n-io/n8n" },
+      { name: "Langflow", category: "Automation", license: "MIT", desc: "Drag-and-drop visual builder for AI agents and RAG pipelines.", url: "https://github.com/langflow-ai/langflow" },
+      { name: "Google Colab", category: "Free Cloud GPU", license: "Free Tier", desc: "Free browser-based T4 GPU notebooks to run open-source AI models.", url: "https://colab.research.google.com/" },
+      { name: "Kaggle Notebooks", category: "Free Cloud GPU", license: "Free Tier", desc: "Free weekly cloud GPU quota for running open image, audio, and 3D models.", url: "https://www.kaggle.com/code" }
+    ];
+
+    const categories = ["All", ...new Set(tools.map(t => t.category))];
+    let activeCategory = "All";
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("grid");
+    const searchEl = document.getElementById("search");
+    const countEl = document.getElementById("count");
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => { activeCategory = cat; renderFilters(); renderGrid(); };
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const q = searchEl.value.trim().toLowerCase();
+      const filtered = tools.filter(t => {
+        const matchesCat = activeCategory === "All" || t.category === activeCategory;
+        const matchesQuery = !q ||
+          t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) ||
+          t.category.toLowerCase().includes(q) || t.license.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+      countEl.textContent = `Showing ${filtered.length} of ${tools.length} tools`;
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div class="empty">No tools match "${searchEl.value}". Try another keyword.</div>`;
+        return;
+      }
+      gridEl.innerHTML = filtered.map(t => `
+        <article class="card">
+          <div>
+            <div class="card-top">
+              <h2><a href="${t.url}" target="_blank" rel="noopener noreferrer">${t.name}</a></h2>
+              <span class="badge">${t.category}</span>
+            </div>
+            <p>${t.desc}</p>
+          </div>
+          <div class="card-footer">
+            <span>License: ${t.license}</span>
+            <a class="visit-link" href="${t.url}" target="_blank" rel="noopener noreferrer">Open Repo ↗</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    searchEl.addEventListener("input", renderGrid);
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>
