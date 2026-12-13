@@ -136,6 +136,7 @@ Most open-weight video models below can be run directly inside **ComfyUI** or vi
 | **[Open Generative AI](https://github.com/anil-matcha/open-generative-ai)** | Self-hosted desktop studio for image, video & lip-sync workflows | All-in-one visual studio | MIT |
 | **[n8n](https://github.com/n8n-io/n8n)** | Visual workflow automation with built-in AI Agent nodes | Open-source alternative to Zapier/Make | Fair-code |
 | **[Langflow](https://github.com/langflow-ai/langflow)** | Drag-and-drop visual builder for AI agents and RAG pipelines | Prototyping multi-agent apps | MIT |
+| **[Orkas](https://github.com/Orkas-AI/Orkas)** | Local-first desktop workspace coordinating specialist agents to turn project files into reports, presentations and other outputs | Source build with a compatible local model endpoint | MIT |
 
 ---
 
